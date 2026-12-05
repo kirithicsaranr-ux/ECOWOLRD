@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoWorld | Protect Our Planet</title>
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --emerald-dark: #064e3b;
+            --emerald-main: #059669;
+            --emerald-light: #34d399;
+            --teal-accent: #0d9488;
+            --amber-pop: #f59e0b;
+            --sky-pop: #0284c7;
+            --bg-gradient: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 50%, #fefce8 100%);
+            --card-bg: rgba(255, 255, 255, 0.92);
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: rgba(6, 78, 59, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo {
+            color: #fff;
+            font-size: 1.6rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .logo i {
+            color: var(--emerald-light);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: #d1fae5;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--amber-pop);
+        }
+
+        /* Hero Banner */
+        header {
+            background: linear-gradient(135deg, rgba(6, 78, 59, 0.9), rgba(13, 148, 136, 0.85)),
+                        url('https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1600&q=80') center/cover;
+            color: #ffffff;
+            text-align: center;
+            padding: 5rem 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 1rem;
+            color: #a7f3d0;
+        }
+
+        header h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        header h1 span {
+            color: var(--emerald-light);
+        }
+
+        header p {
+            max-width: 680px;
+            margin: 0 auto 2rem;
+            font-size: 1.15rem;
+            color: #e2e8f0;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--amber-pop), #f97316);
+            color: #fff;
+            padding: 0.9rem 2.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(245, 158, 11, 0.6);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1150px;
+            margin: -2.5rem auto 3rem;
+            padding: 0 1.2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        section {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            padding: 2.8rem;
+            margin-bottom: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 2.2rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.1rem;
+            font-weight: 800;
+            color: var(--emerald-dark);
+            margin-bottom: 0.4rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* Infographics Grid */
+        .infographic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .info-card {
+            border-radius: 16px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s ease;
+            border-top: 6px solid var(--emerald-main);
+        }
+
+        .info-card:nth-child(2) { border-top-color: var(--sky-pop); }
+        .info-card:nth-child(3) { border-top-color: var(--amber-pop); }
+
+        .info-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .info-img-wrapper {
+            position: relative;
+            height: 190px;
+            overflow: hidden;
+        }
+
+        .info-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .stat-badge {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(6, 78, 59, 0.9);
+            color: #fff;
+            padding: 0.35rem 0.9rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .info-body {
+            padding: 1.5rem;
+        }
+
+        .info-body h3 {
+            font-size: 1.25rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .info-body p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .progress-bar {
+            background: #e2e8f0;
+            height: 8px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 10px;
+        }
+
+        /* Video Section */
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(6, 78, 59, 0.18);
+            border: 4px solid #fff;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Two-Column Interactive Pledge Area */
+        .pledge-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        @media (max-width: 850px) {
+            .pledge-layout {
+                grid-template-columns: 1fr;
+            }
+            header h1 { font-size: 2.3rem; }
+            .nav-links { display: none; }
+        }
+
+        .form-box {
+            background: linear-gradient(145deg, #f0fdf4, #e0f2fe);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid #bae6fd;
+        }
+
+        .form-group {
+            margin-bottom: 1.3rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            color: var(--emerald-dark);
+            font-size: 0.95rem;
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 1rem;
+            background: #fff;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus, select:focus {
+            outline: none;
+            border-color: var(--emerald-main);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(90deg, var(--emerald-main), var(--teal-accent));
+            color: #fff;
+            border: none;
+            padding: 1rem;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 6px 15px rgba(5, 150, 105, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(5, 150, 105, 0.45);
+        }
+
+        /* Live Pledge Wall */
+        .wall-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .counter-pill {
+            background: var(--emerald-dark);
+            color: #34d399;
+            padding: 0.35rem 1rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        #pledgeList {
+            list-style: none;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .pledge-card {
+            background: #ffffff;
+            padding: 1rem 1.2rem;
+            border-radius: 12px;
+            margin-bottom: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+            border-left: 5px solid var(--emerald-main);
+            animation: slideIn 0.4s ease-out;
+        }
+
+        .avatar-circle {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--emerald-light), var(--sky-pop));
+            color: #fff;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .pledge-details h4 {
+            font-size: 1rem;
+            color: var(--text-dark);
+            margin-bottom: 2px;
+        }
+
+        .pledge-details p {
+            font-size: 0.9rem;
+            color: var(--emerald-main);
+            font-weight: 600;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-15px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Footer */
+        footer {
+            background: var(--emerald-dark);
+            color: #a7f3d0;
+            text-align: center;
+            padding: 2rem 1rem;
+            font-size: 0.95rem;
+        }
+
+        footer span {
+            color: #fff;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation -->
+    <nav>
+        <div class="logo"><i class="fa-solid fa-leaf"></i> EcoWorld</div>
+        <div class="nav-links">
+            <a href="#infographics">Infographics</a>
+            <a href="#video">Awareness Video</a>
+            <a href="#pledge">Take the Pledge</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header>
+        <div class="hero-badge"><i class="fa-solid fa-seedling"></i> Global Sustainability Initiative</div>
+        <h1>Small Habits. <span>Massive Impact.</span></h1>
+        <p>Join thousands of eco-warriors transforming daily routines to protect wildlife, reduce plastic waste, and build a cleaner planet for future generations.</p>
+        <a href="#pledge" class="cta-btn"><i class="fa-solid fa-hand-holding-heart"></i> Make Your Eco-Pledge</a>
+    </header>
+
+    <div class="container">
+
+        <!-- 1. Infographic Images & Data Section -->
+        <section id="infographics">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-chart-simple" style="color: #059669;"></i> Environmental Infographics</h2>
+                <p>Key global sustainability facts showing why your daily habits matter right now.</p>
+            </div>
+
+            <div class="infographic-grid">
+                <!-- Infographic Card 1 -->
+                <div class="info-card">
+                    <div class="info-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?auto=format&fit=crop&w=700&q=80" alt="Plastic Waste Infographic">
+                        <span class="stat-badge">8 Million Tons / Yr</span>
+                    </div>
+                    <div class="info-body">
+                        <h3>Stop Ocean Plastic</h3>
+                        <p>Switching to reusable bottles and cloth bags prevents hundreds of single-use plastics from entering marine ecosystems.</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 82%; background: #059669;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Infographic Card 2 -->
+                <div class="info-card">
+                    <div class="info-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=700&q=80" alt="Clean Energy Infographic">
+                        <span class="stat-badge" style="background: #0284c7;">-45% Carbon Goal</span>
+                    </div>
+                    <div class="info-body">
+                        <h3>Conserve Energy</h3>
+                        <p>Unplugging idle electronics and switching to LED lighting cuts household carbon emissions by up to 30% annually.</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 68%; background: #0284c7;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Infographic Card 3 -->
+                <div class="info-card">
+                    <div class="info-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=700&q=80" alt="Reforestation Infographic">
+                        <span class="stat-badge" style="background: #d97706;">1 Tree = 48 lbs CO₂</span>
+                    </div>
+                    <div class="info-body">
+                        <h3>Reforest Our Earth</h3>
+                        <p>A single mature tree absorbs 48 pounds of carbon dioxide per year while restoring biodiversity and cooling cities.</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 90%; background: #f59e0b;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Embedded Video Section -->
+        <section id="video">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-circle-play" style="color: #0284c7;"></i> Our Planet: Why Action Matters</h2>
+                <p>Watch this short environmental documentary clip on how collective action restores nature.</p>
+            </div>
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/G4H1N_yXBiA" title="Environmental Awareness Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <!-- 3. Pledge Form & Live JavaScript DOM Wall -->
+        <section id="pledge">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-earth-asia" style="color: #f59e0b;"></i> Community Eco-Pledge Wall</h2>
+                <p>Enter your name and eco-friendly action below to add your commitment live to our wall!</p>
+            </div>
+
+            <div class="pledge-layout">
+                <!-- Pledge Form -->
+                <div class="form-box">
+                    <form id="pledgeForm">
+                        <div class="form-group">
+                            <label for="userName"><i class="fa-solid fa-user"></i> Your Full Name</label>
+                            <input type="text" id="userName" placeholder="Enter your name..." required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="habitSelect"><i class="fa-solid fa-leaf"></i> Select an Eco-Friendly Action</label>
+                            <select id="habitSelect" required>
+                                <option value="" disabled selected>Choose a habit...</option>
+                                <option value="Carrying a reusable water bottle & coffee cup">Carrying a reusable water bottle & coffee cup</option>
+                                <option value="Saying NO to single-use plastic bags">Saying NO to single-use plastic bags</option>
+                                <option value="Planting & nurturing 5 native trees this year">Planting & nurturing 5 native trees this year</option>
+                                <option value="Walking, cycling, or using public transport">Walking, cycling, or using public transport</option>
+                                <option value="Composting kitchen waste & zero-waste shopping">Composting kitchen waste & zero-waste shopping</option>
+                                <option value="custom">✨ Write my own custom eco-action...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" id="customActionGroup" style="display: none;">
+                            <label for="customAction"><i class="fa-solid fa-pen"></i> Your Custom Eco-Action</label>
+                            <input type="text" id="customAction" placeholder="e.g., Installing solar panels at home">
+                        </div>
+
+                        <button type="submit" class="submit-btn">
+                            <i class="fa-solid fa-check-circle"></i> Commit My Pledge
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Dynamic DOM Display List -->
+                <div>
+                    <div class="wall-header">
+                        <h3 style="color: var(--emerald-dark); font-size: 1.3rem;">Recent Pledges</h3>
+                        <span class="counter-pill" id="pledgeCounter">3 Active Pledges</span>
+                    </div>
+                    <ul id="pledgeList">
+                        <!-- Rendered dynamically via JavaScript DOM -->
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>Created with 💚 for a Greener Tomorrow | <span>EcoWorld Environmental Awareness Project</span></p>
+    </footer>
+
+    <!-- JavaScript Array Storage & DOM Manipulation -->
+    <script>
+        // 1. JavaScript Array storing pledge objects
+        const ecoPledges = [
+            { name: "Aarav Sharma", action: "Planting & nurturing 5 native trees this year" },
+            { name: "Maya Lin", action: "Carrying a reusable water bottle & coffee cup" },
+            { name: "Liam O'Connor", action: "Walking, cycling, or using public transport" }
+        ];
+
+        // DOM References
+        const pledgeForm = document.getElementById('pledgeForm');
+        const userNameInput = document.getElementById('userName');
+        const habitSelect = document.getElementById('habitSelect');
+        const customActionGroup = document.getElementById('customActionGroup');
+        const customActionInput = document.getElementById('customAction');
+        const pledgeList = document.getElementById('pledgeList');
+        const pledgeCounter = document.getElementById('pledgeCounter');
+
+        // Toggle custom input box if user selects "custom"
+        habitSelect.addEventListener('change', function() {
+            if (this.value === 'custom') {
+                customActionGroup.style.display = 'block';
+                customActionInput.setAttribute('required', 'true');
+            } else {
+                customActionGroup.style.display = 'none';
+                customActionInput.removeAttribute('required');
+            }
+        });
+
+        // 2. Render Pledges from Array to Page using DOM
+        function displayPledges() {
+            pledgeList.innerHTML = ''; // Clear existing list
+            pledgeCounter.textContent = `${ecoPledges.length} Active Pledges`;
+
+            ecoPledges.forEach((item) => {
+                // Create list element
+                const li = document.createElement('li');
+                li.className = 'pledge-card';
+
+                // Extract user's first initial for colorful avatar
+                const initial = item.name.charAt(0).toUpperCase();
+
+                li.innerHTML = `
+                    <div class="avatar-circle">${initial}</div>
+                    <div class="pledge-details">
+                        <h4>${item.name}</h4>
+                        <p><i class="fa-solid fa-seedling"></i> ${item.action}</p>
+                    </div>
+                `;
+
+                pledgeList.appendChild(li);
+            });
+        }
+
+        // Render initial array items on load
+        displayPledges();
+
+        // 3. Handle Form Submission -> Push to Array -> Update DOM
+        pledgeForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nameValue = userNameInput.value.trim();
+            const actionValue = habitSelect.value === 'custom' 
+                ? customActionInput.value.trim() 
+                : habitSelect.value;
+
+            if (nameValue && actionValue) {
+                // Store new pledge at the start of the JavaScript array
+                ecoPledges.unshift({
+                    name: nameValue,
+                    action: actionValue
+                });
+
+                // Re-render the DOM list
+                displayPledges();
+
+                // Reset form and hide custom field
+                pledgeForm.reset();
+                customActionGroup.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
